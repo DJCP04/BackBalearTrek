@@ -14,6 +14,19 @@
     <div class="text-sm text-gray-600 space-y-1 pt-2">
         <p><span class="font-medium"><b>Nombre:</b></span> {{ $trek->name}}</p>
         <p><span class="font-medium"><b>Munipio:</b></span> {{ $trek->municipality->name}}</p>
+
+        <div>
+            <p><span class="font-medium"><b>Lugares remarcables:</b></span></p>
+            @if($trek->interestingPlaces->count())
+                <ul class="list-disc ml-6 mt-1 space-y-1">
+                    @foreach($trek->interestingPlaces as $place)
+                        <li>-{{ $place->name }}</li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="ml-1 text-gray-500">Sin lugares remarcables</p>
+            @endif
+        </div>
     </div>
 
     <div class="flex justify-between items-center pt-4">

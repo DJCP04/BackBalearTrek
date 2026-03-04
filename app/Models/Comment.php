@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 use App\Models\User;
 use App\Models\Meeting;
 use App\Models\Image;
@@ -32,6 +33,8 @@ class Comment extends Model
 
     public function images()
     {
-        return $this->hasMany(Image::class);
+        $foreignKey = Schema::hasColumn('images', 'comments_id') ? 'comments_id' : 'comment_id';
+
+        return $this->hasMany(Image::class, $foreignKey);
     }
 }

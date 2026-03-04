@@ -15,8 +15,8 @@ class TrekController extends Controller
     public function indexApi()
     {
         try {
-            // Trae todos los treks con su municipio si existe
-            $treks = Trek::with('municipality')->get();
+            // Trae todos los treks con su municipio y lugares remarcables
+            $treks = Trek::with(['municipality', 'interestingPlaces'])->get();
 
             $response = $treks->map(function ($trek) {
                 return [
@@ -25,6 +25,13 @@ class TrekController extends Controller
                     'name' => $trek->name,
                     'municipality_id' => $trek->municipality_id,
                     'municipality_name' => $trek->municipality ? $trek->municipality->name : null,
+                    'interestingPlaces' => $trek->interestingPlaces->map(function ($place) {
+                        return [
+                            'id' => $place->id,
+                            'name' => $place->name,
+                            'gps' => $place->gps,
+                        ];
+                    })->values(),
                 ];
             });
 
@@ -48,7 +55,9 @@ class TrekController extends Controller
      */
     public function index()
     {
-        $treks = Trek::orderBy('created_at', 'desc')->paginate(10);
+        $treks = Trek::with(['municipality', 'interestingPlaces'])
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
         return view('treks.index', compact('treks'));
     }
 
@@ -68,6 +77,7 @@ class TrekController extends Controller
 
     public function show(Trek $trek)
     {
+        $trek->load(['municipality', 'interestingPlaces']);
         return view('treks.show', compact('trek'));
     }
 

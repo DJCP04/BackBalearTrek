@@ -14,6 +14,21 @@
         <p><span class="font-medium"><b>posted:</b></span> {{ $comment->status == 'y' ? 'yes' : 'no' }}</p>
         <p><span class="font-medium"><b>created at:</b></span> {{ $comment->created_at->format('Y-m-d H:i:s') }}</p>
         <p><span class="font-medium"><b>updated at:</b></span> {{ $comment->updated_at->format('Y-m-d H:i:s') }}</p>
+
+        @if($comment->images->count())
+            <div class="pt-4">
+                <p class="font-medium mb-2"><b>imágenes:</b></p>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    @foreach($comment->images as $image)
+                        <img
+                            src="{{ $image->url }}"
+                            alt="Imagen del comentario {{ $comment->id }}"
+                            class="w-full h-28 object-cover rounded-lg border border-gray-200"
+                        >
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 
     <div class="flex justify-between items-center pt-4">

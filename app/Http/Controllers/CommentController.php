@@ -15,8 +15,9 @@ class CommentController extends Controller
     {
         try {
             $comments = Comment::with([
-                'user',    // Usuario que hizo el comentario
-                'meeting'  // Reunión asociada
+                'user',
+                'meeting.trek',
+                'images'
             ])
             ->orderBy('created_at', 'desc')
             ->get();
@@ -35,7 +36,9 @@ class CommentController extends Controller
     }
     public function index()
     {
-        $comments = Comment::orderBy('created_at', 'desc')->paginate(10);
+        $comments = Comment::with(['user', 'meeting.trek', 'images'])
+            ->orderBy('created_at', 'desc')
+            ->paginate(10);
         return view('comment.index', compact('comments')); 
     }
 
@@ -60,6 +63,7 @@ class CommentController extends Controller
      */
     public function show(Comment $comment)
     {
+        $comment->load(['user', 'meeting.trek', 'images']);
         return view('comment.show', compact('comment'));
     }
 

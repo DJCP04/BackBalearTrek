@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\TrekRequest;
 use App\Http\Resources\TrekResource;
 use App\Models\Comment;
 use App\Models\Municipality;
@@ -23,7 +22,7 @@ class TrekController extends Controller
     {
         try {
             //FALTA ARREGLAR EL WHEN CON FILTROS PRESENTACIÓN TOMEU
-            $treks = Trek::with('meetings', "municipality.island")->when(
+            $treks = Trek::with('meetings', 'municipality.island', 'interestingPlaces')->when(
                 $request->island,
                 fn($q, $island) =>
                 $q->whereHas(
@@ -51,6 +50,7 @@ class TrekController extends Controller
     public function show(Trek $trek)
     {
         try {
+            $trek->load(['meetings', 'municipality.island', 'interestingPlaces']);
             return new TrekResource($trek);
         } catch (Exception $e) {
             return response()->json([
