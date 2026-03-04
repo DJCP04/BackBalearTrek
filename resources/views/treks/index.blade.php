@@ -36,44 +36,12 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 bg-white">
                 <div style="margin: 40px">
                     @foreach($treks as $trek)
-                        {{-- Añadimos la clase 'trek-card' para que el JS lo encuentre --}}
-                        <div class="trek-card" style="margin-bottom: 20px;">
-                            
-                            <h2 class="text-xl font-bold text-gray-800 uppercase tracking-tight">
-                                {{ $trek->name }} 
-                            </h2>
-
-
-                            <div class="text-sm text-gray-600 space-y-1 pt-2">
-                                <p><span class="font-medium"><b>Nombre:</b></span> {{ $trek->name}}</p>
-                                <p><span class="font-medium"><b>Munipio:</b></span> {{ $trek->municipality->name}}</p>
-                            </div>
-
-                            <div class="flex justify-between items-center pt-4">
-                                <div class="flex gap-6">
-                                    {{-- COLOR CORREGIDO: bg-green-500 --}}
-                                    <a href="{{ route('Treks.show', $trek->id) }}" 
-                                    style="background-color: green; color: white; padding: 8px 16px; border-radius: 6px; display: inline-block;">
-                                        Show
-                                    </a>
-                                    {{-- COLOR CORREGIDO: bg-blue-500 --}}
-                                    <a href="{{ route('Treks.edit', $trek->id) }}" 
-                                    class="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
-                                        Edit
-                                    </a>
-                                </div>
-                                
-
-                                <form action="{{ route('Treks.destroy', $trek->id) }}" method="POST" onsubmit="return confirm('¿Estás seguro?');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
-
-                                        Delete
-                                    </button>
-                                </form>
-                            </div>
-                        </div>
+                        <x-cards.excursion-card
+                            :trek="$trek"
+                            :showUrl="route('Treks.show', $trek->id)"
+                            :editUrl="route('Treks.edit', $trek->id)"
+                            :deleteUrl="route('Treks.destroy', $trek->id)"
+                        />
                     @endforeach
                 </div>
             </div>

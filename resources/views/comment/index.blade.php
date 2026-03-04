@@ -35,37 +35,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 bg-white">
                 <div style="margin: 40px">
                     @foreach($comments as $comment)
-                        {{-- Añadimos la clase 'comment-card' para que el JS lo encuentre --}}
-                        <div class="comment-card" style="margin-bottom: 20px;">
-                            <h2 class="text-xl font-bold text-gray-800 uppercase tracking-tight">
-                                {{ $comment->user->name }}  comenta {{$comment->meeting->trek->name}}
-                            </h2>
-                            <div class="text-sm text-gray-600 space-y-1 pt-2">
-                                {!! $comment->comment !!}
-                                <p><span class="font-medium"><b>usuario:</b></span> {{ $comment->user->name}}</p>
-                                <p><span class="font-medium"><b>posted:</b></span> {{ $comment->status == 'y' ? 'yes' : 'no' }}</p>
-                                <p><span class="font-medium"><b>created at:</b></span> {{ $comment->created_at->format('Y-m-d H:i:s') }}</p>
-                                <p><span class="font-medium"><b>updated at:</b></span> {{ $comment->updated_at->format('Y-m-d H:i:s') }}</p>
-                            </div>
-
-                            <div class="flex justify-between items-center pt-4">
-                                <div class="flex gap-6">
-                                    {{-- COLOR CORREGIDO: bg-green-500 --}}
-                                    <a href="{{ route('comments.show', $comment->id) }}" 
-                                       style="background-color: green; color: white; padding: 8px 16px; border-radius: 6px; display: inline-block;">
-                                        Show
-                                    </a>
-                                    {{-- COLOR CORREGIDO: bg-blue-500 --}}
-                                    <a href="{{ route('comments.edit', $comment->id) }}" 
-                                       class="inline-flex justify-center py-2 px-6 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
-                                        Edit
-                                    </a>
-                                </div>
-                                
-
-
-                            </div>
-                        </div>
+                        <x-cards.comment-card
+                            :comment="$comment"
+                            :showUrl="route('comments.show', $comment->id)"
+                            :editUrl="route('comments.edit', $comment->id)"
+                        />
                     @endforeach
                 </div>
             </div>
